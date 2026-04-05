@@ -8,7 +8,7 @@ const footerLinks = [
     links: ["Repairs", "Personalisation", "Art of Gifting", "Download the App"],
   },
   {
-    title: "About Louis Vuitton",
+    title: "About NewLuxe",
     links: ["Fashion Shows", "Arts & Culture", "La Maison", "Sustainability"],
   },
 ];
@@ -21,10 +21,10 @@ const Footer = () => {
           {/* Brand */}
           <div>
             <h3 className="font-heading text-lg tracking-luxury uppercase mb-6">
-              Louis Vuitton
+              NewLuxe
             </h3>
             <p className="text-sm opacity-70 leading-relaxed font-body">
-              Since 1854, Louis Vuitton has brought unique designs to the world, combining innovation with style and always aiming for the finest quality.
+              NewLuxe brings unique designs to the world, combining innovation with style and always aiming for the finest quality.
             </p>
           </div>
 
@@ -51,7 +51,7 @@ const Footer = () => {
 
         <div className="border-t border-primary-foreground/20 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-xs opacity-50 font-body">
-            © {new Date().getFullYear()} Louis Vuitton — All rights reserved. This is a demo clone.
+            © {new Date().getFullYear()} NewLuxe — All rights reserved.
           </p>
           <div className="flex gap-6">
             {["Legal Notice", "Privacy Policy", "Cookies"].map((item) => (
