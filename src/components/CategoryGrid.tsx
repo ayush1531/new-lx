@@ -1,17 +1,28 @@
-import catHandbags from "@/assets/cat-handbags.jpg";
-import catWallets from "@/assets/cat-wallets.jpg";
-import catAccessories from "@/assets/cat-accessories.jpg";
-import catPerfumes from "@/assets/cat-perfumes.jpg";
-import catMenBags from "@/assets/cat-men-bags.jpg";
-import catShoes from "@/assets/cat-shoes.jpg";
-
 const categories = [
-  { name: "Women's Handbags", image: catHandbags },
-  { name: "Wallets & Small Leather Goods", image: catWallets },
-  { name: "Women's Accessories", image: catAccessories },
-  { name: "Perfumes", image: catPerfumes },
-  { name: "Men's Bags", image: catMenBags },
-  { name: "Women's Shoes", image: catShoes },
+  {
+    name: "Women's Handbags",
+    image: "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=800&q=80",
+  },
+  {
+    name: "Wallets & Small Leather Goods",
+    image: "https://images.unsplash.com/photo-1627128424750-84267f9fdc2c?auto=format&fit=crop&w=800&q=80",
+  },
+  {
+    name: "Women's Accessories",
+    image: "https://images.unsplash.com/photo-1594633313593-bab3825d0987?auto=format&fit=crop&w=800&q=80",
+  },
+  {
+    name: "Perfumes",
+    image: "https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=800&q=80",
+  },
+  {
+    name: "Men's Bags",
+    image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=80",
+  },
+  {
+    name: "Women's Shoes",
+    image: "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=800&q=80",
+  },
 ];
 
 const CategoryGrid = () => {

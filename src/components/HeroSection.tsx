@@ -1,10 +1,12 @@
-import heroWomen from "@/assets/hero-women.jpg";
+/** Remote asset: bundled files under src/assets were missing and broke the build. */
+const HERO_WOMEN =
+  "https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&w=1920&q=80";
 
 const HeroSection = () => {
   return (
     <section className="relative w-full h-screen">
       <img
-        src={heroWomen}
+        src={HERO_WOMEN}
         alt="Women's Collection - Luxury Fashion"
         className="w-full h-full object-cover"
         width={1920}

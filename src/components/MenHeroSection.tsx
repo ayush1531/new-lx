@@ -1,10 +1,11 @@
-import heroMen from "@/assets/hero-men.jpg";
+const HERO_MEN =
+  "https://images.unsplash.com/photo-1617137968427-85924c2a5054?auto=format&fit=crop&w=1920&q=80";
 
 const MenHeroSection = () => {
   return (
     <section className="relative w-full h-[80vh]">
       <img
-        src={heroMen}
+        src={HERO_MEN}
         alt="Men's Collection"
         loading="lazy"
         className="w-full h-full object-cover"
