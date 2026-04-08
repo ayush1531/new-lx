@@ -71,6 +71,9 @@ export default {
         luxury: '0.25em',
         widest: '0.2em',
       },
+      transitionDuration: {
+        '400': '400ms',
+      },
       keyframes: {
         "accordion-down": {
           from: { height: "0" },

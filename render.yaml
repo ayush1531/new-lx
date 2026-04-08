@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: newluxe
+    runtime: node
+    buildCommand: npm ci && npm run build && npm ci --prefix backend && npm run api:build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: VITE_SUPABASE_URL
+        sync: false
+      - key: VITE_SUPABASE_ANON_KEY
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: FRONTEND_URL
+        fromService:
+          type: web
+          name: newluxe
+          property: host

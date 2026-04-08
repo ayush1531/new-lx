@@ -1,62 +1,88 @@
-const categories = [
-  {
-    name: "Women's Handbags",
-    image: "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=800&q=80",
-  },
-  {
-    name: "Wallets & Small Leather Goods",
-    image: "https://images.unsplash.com/photo-1627128424750-84267f9fdc2c?auto=format&fit=crop&w=800&q=80",
-  },
-  {
-    name: "Women's Accessories",
-    image: "https://images.unsplash.com/photo-1594633313593-bab3825d0987?auto=format&fit=crop&w=800&q=80",
-  },
-  {
-    name: "Perfumes",
-    image: "https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=800&q=80",
-  },
-  {
-    name: "Men's Bags",
-    image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=80",
-  },
-  {
-    name: "Women's Shoes",
-    image: "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=800&q=80",
-  },
-];
+import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
+import { useCategories } from "@/hooks/useProducts";
+import { CategoryTileSkeleton } from "@/components/ProductSkeleton";
+import type { CategoryInfo } from "@/data/products";
 
-const CategoryGrid = () => {
+const FALLBACK_GRADIENT = "linear-gradient(135deg, #e8e0d8 0%, #c8b89a 100%)";
+
+function CategoryTile({
+  name,
+  image,
+  slug,
+  index,
+}: CategoryInfo & { index: number }) {
+  const [imgError, setImgError] = useState(false);
+  const tileRef = useRef<HTMLAnchorElement>(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.1 }
+    );
+    if (tileRef.current) observer.observe(tileRef.current);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <Link
+      ref={tileRef}
+      to={`/category/${slug}`}
+      className={`group relative overflow-hidden aspect-[4/5] block transition-all duration-700 ease-out ${
+        visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
+      }`}
+      style={{ transitionDelay: `${index * 80}ms` }}
+    >
+      {!imgError ? (
+        <img
+          src={image}
+          alt={name}
+          loading="lazy"
+          onError={() => setImgError(true)}
+          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+        />
+      ) : (
+        <div
+          className="w-full h-full transition-transform duration-700 group-hover:scale-[1.04]"
+          style={{ background: FALLBACK_GRADIENT }}
+        />
+      )}
+
+      <div className="absolute inset-0 bg-foreground/0 group-hover:bg-foreground/15 transition-colors duration-500" />
+
+      <div className="absolute bottom-0 left-0 right-0 p-5 bg-gradient-to-t from-foreground/65 via-foreground/20 to-transparent">
+        <span className="relative inline-block text-primary-foreground text-xs tracking-luxury uppercase font-medium">
+          {name}
+          <span className="absolute bottom-0 left-0 w-full h-px bg-primary-foreground scale-x-0 origin-left group-hover:scale-x-100 transition-transform duration-500" />
+        </span>
+      </div>
+    </Link>
+  );
+}
+
+export default function CategoryGrid() {
+  const { data: categories, isLoading } = useCategories();
+
   return (
     <section className="py-20 px-6 md:px-10">
       <h2 className="font-heading text-2xl md:text-3xl text-center mb-14">
-        Explore a Selection of the Maison's Creations
+        Explore a Selection of the Maison&apos;s Creations
       </h2>
-      <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6 max-w-[1400px] mx-auto">
-        {categories.map((cat) => (
-          <a
-            key={cat.name}
-            href="#"
-            className="group relative overflow-hidden aspect-[4/5]"
-          >
-            <img
-              src={cat.image}
-              alt={cat.name}
-              loading="lazy"
-              width={800}
-              height={1000}
-              className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-            />
-            <div className="absolute inset-0 bg-foreground/0 group-hover:bg-foreground/10 transition-colors duration-500" />
-            <div className="absolute bottom-0 left-0 right-0 p-5 bg-gradient-to-t from-foreground/60 to-transparent">
-              <span className="text-primary-foreground text-xs tracking-widest uppercase font-medium">
-                {cat.name}
-              </span>
-            </div>
-          </a>
-        ))}
+      <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4 max-w-[1400px] mx-auto">
+        {isLoading
+          ? Array.from({ length: 6 }).map((_, i) => (
+              <CategoryTileSkeleton key={i} />
+            ))
+          : (categories ?? []).map((cat, i) => (
+              <CategoryTile key={cat.slug} {...cat} index={i} />
+            ))}
       </div>
     </section>
   );
-};
-
-export default CategoryGrid;
+}
